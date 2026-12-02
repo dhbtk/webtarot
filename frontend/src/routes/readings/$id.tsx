@@ -136,7 +136,7 @@ function ReadingDetails() {
   const triggerShare = async () => {
     try {
       const url = typeof window !== 'undefined' ? window.location.href : ''
-      const title = reading?.question ?? 'webtarot.io'
+      const title = reading?.question ?? 'webtarot.dhbtk.com'
       const text = title
 
       if ('share' in navigator && typeof navigator.share === 'function') {

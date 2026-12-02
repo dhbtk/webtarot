@@ -14,8 +14,7 @@ TODO.
 - Backend: Rust 2024, Axum HTTP server, Diesel (Postgres), Redis, i18n (rust‑i18n), Prometheus metrics, optional Sentry
 - Frontend: React 19, Vite 7, TypeScript 5, TanStack Router/Query, Styled Components, i18next
 - Runtime: Backend listens on port 3000 and also serves the built SPA from `/static`
-- Orchestration: Dockerfile (multi‑stage) and docker‑compose (includes Redis, Postgres, and optional Elastic Stack for
-  logs)
+- Orchestration: Dockerfile (multi‑stage) and docker‑compose (includes Redis and Postgres)
 
 Key API routes (see `backend/src/app.rs` and `backend/README.md` for details):
 
@@ -79,10 +78,6 @@ Testing/dev helpers:
 docker‑compose (if used) will inject `DATABASE_URL`, `REDIS_URL`, and pass through `OPENAI_KEY`, `SENTRY_DSN`,
 `GOOG_API_KEY`, and build arg `VITE_SENTRY_DSN` for the frontend.
 
-Elastic Stack (optional in docker‑compose):
-
-- `ELASTIC_PASSWORD`, `KIBANA_SERVICE_ACCOUNT_TOKEN` — required to enable secured Elastic/Kibana
-
 ---
 
 ## Running in development
@@ -122,7 +117,7 @@ Build a local image:
 docker build -t webtarot:latest .
 ```
 
-Run with docker‑compose (Redis + Postgres + optional Elastic Stack):
+Run with docker‑compose (Redis + Postgres):
 
 ```bash
 export OPENAI_KEY="your_openai_key"
@@ -134,8 +129,6 @@ Services and ports:
 - App/API: http://localhost:3000
 - Redis: redis://localhost:6379 (volume `redis-data`)
 - Postgres: localhost:5432 (DB `webtarot`, user `postgres`, pass `postgres`, volume `postgres-data`)
-- ElasticSearch: http://localhost:9200 (if enabled)
-- Kibana: http://localhost:5601 (if enabled)
 
 ---
 
@@ -193,7 +186,7 @@ webtarot/
 ├─ shared/             # Shared Rust crate
 ├─ cmdline/            # CLI crate (details TBD)
 ├─ Dockerfile          # Multi‑stage build (frontend + backend)
-├─ docker-compose.yml  # App + Redis + Postgres (+ Elastic Stack)
+├─ docker-compose.yml  # App + Redis + Postgres
 ├─ fly.toml            # Fly.io deployment (internal_port 3000)
 ├─ lint.sh             # Formatting/lint helper
 ├─ Cargo.toml          # Workspace

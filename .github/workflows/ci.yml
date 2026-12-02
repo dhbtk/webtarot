@@ -89,9 +89,9 @@ jobs:
 
       - name: Deploy via nested SSH
         env:
-          OUTER_HOST: ubuntu@cloud-micro.dhbtk.com
+          OUTER_HOST: ubuntu@edge-v2.dhbtk.com
           INNER_HOST: diana@10.8.0.2
           INNER_DIR: /home/diana/Projetos/webtarot
         run: |
           ssh -A -o StrictHostKeyChecking=no "$OUTER_HOST" \
-            "ssh -o StrictHostKeyChecking=no $INNER_HOST \"cd $INNER_DIR && git pull && docker-compose build app && docker-compose up -d\""
+            "ssh -p 2222 -o StrictHostKeyChecking=no $INNER_HOST \"cd $INNER_DIR && git pull && docker compose build app && docker compose up -d\""

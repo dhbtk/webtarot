@@ -25,7 +25,7 @@ export default defineConfig(({ mode }) => {
           enabled: true,
         },
         manifest: {
-          name: 'webtarot.io',
+          name: 'webtarot.dhbtk.com',
           short_name: 'webtarot',
           theme_color: '#3d3476',
           description: 'leituras de tarot',
